@@ -1,0 +1,53 @@
+cff-version: 1.2.0
+title: >-
+  HAND-Hierarchical: training and evaluation code for variable-page
+  (one to three pages) handwritten document recognition
+message: >-
+  If you use this software or the released weights, please cite them
+  using the metadata below.
+type: software
+authors:
+  - family-names: Hamdan
+    given-names: Mohammed
+    alias: MHHamdan
+repository-code: 'https://github.com/MHHamdan/HAND-Hierarchical'
+url: 'https://github.com/MHHamdan/HAND-Hierarchical'
+abstract: >-
+  One segmentation-free handwritten document recognizer that reads one,
+  two or three READ 2016 pages placed side by side, with the page count
+  decided from the image. Mixed single-, double- and triple-page training
+  of the unchanged Faster-HAND page architecture; screening of
+  hierarchical visual memories against the flat model; stress tests
+  beyond the trained page range; page-count evaluation.
+keywords:
+  - handwritten text recognition
+  - document layout analysis
+  - multi-page documents
+  - historical documents
+  - end-to-end document recognition
+license: MIT
+notes: >-
+  MIT covers the author's own code. Files derived from DAN /
+  VerticalAttentionOCR are CeCILL-C; see release/NOTICE.md. The released
+  weights (Hugging Face MHamdan/hand-read2016-mixed-page) are CC BY 4.0.
+references:
+  - type: software
+    title: 'Faster-HAND'
+    authors:
+      - family-names: Hamdan
+        given-names: Mohammed
+    url: 'https://github.com/MHHamdan/Faster-HAND'
+  - type: data
+    title: 'Pretrained Document Attention Network for Handwritten Text Recognition'
+    authors:
+      - family-names: Coquenet
+        given-names: Denis
+    doi: 10.5281/zenodo.7244382
+  - type: data
+    title: 'READ 2016 (ICFHR 2016 Competition on Handwritten Text Recognition on the READ Dataset)'
+    authors:
+      - family-names: Sánchez
+        given-names: Joan Andreu
+    doi: 10.5281/zenodo.1297399
+version: 1.0.0
+date-released: '2026-12-31'

@@ -1,0 +1,28 @@
+{
+  "title": "hand-read2016-mixed-page: trained weights of the mixed-page (1-3 page) handwritten document recognizer, READ 2016, seeds 0-2",
+  "upload_type": "dataset",
+  "version": "1.0.0",
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "creators": [
+    {"name": "Hamdan, Mohammed"}
+  ],
+  "description": "<p>Trained weights of the three mixed-page models (seeds 0, 1, 2) reported in the HAND-Hierarchical study: one segmentation-free handwritten document recognizer (Faster-HAND page architecture, fully convolutional encoder and eight-layer transformer decoder, 7,033,700 parameters) that reads one, two or three READ 2016 pages placed side by side and decides from the image where the document ends. It outputs the transcription and the layout (page, page number, section, annotation, body) as one token stream.</p><p>READ 2016 test, greedy decoding, mean &plusmn; sd over the three seeds: CER 3.44 &plusmn; 0.18 % (single page, 50 images), 3.63 &plusmn; 0.06 % (double page, 24), 3.67 &plusmn; 0.11 % (triple page, 16); every seed reads all 90 test images with the correct number of pages. The model does not extrapolate: on four-page images it reads three pages and stops.</p><p>Files: <code>hand-read2016-mixed-page-s{0,1,2}.zip</code>, each a directory with <code>model.safetensors</code> (fp32, weights only), <code>config.json</code>, <code>charset.json</code>, <code>preprocessor_config.json</code> and a model card; <code>SHA256SUMS</code>. The same weights (byte-identical <code>model.safetensors</code>) are on Hugging Face (<a href=\"https://huggingface.co/MHamdan/hand-read2016-mixed-page\">MHamdan/hand-read2016-mixed-page</a>, branches seed-0, seed-1, seed-2; seed 1 on main). Load an unpacked directory with <code>HANDRecognizer.from_pretrained(\"&lt;dir&gt;\")</code> from <a href=\"https://github.com/MHHamdan/HAND-Hierarchical\">github.com/MHHamdan/HAND-Hierarchical</a> (<code>release/hand_release</code>), or run <code>demo/read_pages.py --model &lt;dir&gt;</code>.</p><p>Attribution (CC BY 4.0): Adapted Material of Denis Coquenet, <i>Pretrained Document Attention Network for Handwritten Text Recognition</i>, Zenodo, doi:10.5281/zenodo.7244382 (file fcn_read_2016_line_syn.pt, whose encoder weights initialised the page model these models were trained from); trained on READ 2016 (S&aacute;nchez et al., doi:10.5281/zenodo.1297399, CC BY 4.0). Provided as-is, without warranty.</p>",
+  "keywords": [
+    "handwritten text recognition",
+    "document layout analysis",
+    "multi-page documents",
+    "historical documents",
+    "READ 2016",
+    "pretrained model",
+    "PyTorch"
+  ],
+  "related_identifiers": [
+    {"identifier": "https://github.com/MHHamdan/HAND-Hierarchical", "relation": "isSupplementTo", "resource_type": "software", "scheme": "url"},
+    {"identifier": "https://huggingface.co/MHamdan/hand-read2016-mixed-page", "relation": "isIdenticalTo", "resource_type": "dataset", "scheme": "url"},
+    {"identifier": "https://github.com/MHHamdan/Faster-HAND", "relation": "isDerivedFrom", "resource_type": "software", "scheme": "url"},
+    {"identifier": "10.5281/zenodo.7244382", "relation": "isDerivedFrom", "resource_type": "dataset", "scheme": "doi"},
+    {"identifier": "10.5281/zenodo.1297399", "relation": "isDerivedFrom", "resource_type": "dataset", "scheme": "doi"}
+  ],
+  "notes": "Code that loads the weights: MIT, with DAN-derived files under CeCILL-C (release/NOTICE.md in the GitHub repository)."
+}

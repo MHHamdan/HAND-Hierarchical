@@ -116,10 +116,12 @@ together their coverage is higher than either row alone. All 27 upstream DAN `.p
 carry the notice.
 
 **Verification.** Every one of the 27 files in §1.1 and §1.2 now carries the CeCILL-C notice
-in its header, confirmed by `grep -rl CeCILL --include=*.py` over this repository. Three
+in its header, confirmed by `grep -rl CeCILL --include=*.py` over this repository. Five
 further files match that grep — `release/hand_release/inference.py`,
-`release/tools/claim_language_check.py` and `release/tools/generate_manifest.py` — because
-they *mention* CeCILL-C in prose; they are the author's own work and are MIT (§2).
+`release/tools/claim_language_check.py` and the three files of `hand/models/hierarchical/`
+(`__init__.py`, `decoder.py`, `encoder.py`) — because they *mention* CeCILL-C in prose; they
+are the author's own work and are MIT (§2). The hierarchical modules subclass the CeCILL-C
+baseline classes without modifying their files (Related Modules, Art. 5.3.3).
 
 ### 1.3 Art. 5.2 — modification statements
 
@@ -177,6 +179,8 @@ hand_v2/models/dancer_encoder.py            the DANCER control encoder
 hand_v2/train.py, hand_v2/tests/
 hand/models/baseline/spec_heads.py          speculative draft heads
 hand/models/experimental/                   the untrained proposed architecture
+hand/models/hierarchical/                   hierarchical visual memory, gate fusion, completion head
+demo/                                       the command-line demo and its figure
 hand/OCR/document_OCR/hand/trainer_std_hand.py, main_std_hand.py, metrics.py
 tools/                                      every entry point
 experiments/benchmark_suite/record.py

@@ -58,3 +58,17 @@ cuDNN 9.10.2, `cudnn.deterministic = True`.
 `seed-2`) and `hand-read2016-mixed-page-s{0,1,2}.zip` (GitHub release v1.2.0 of
 MHHamdan/Faster-HAND) are exports of the three checkpoints above (weights only, fp32). Each
 reproduced, token for token, the test predictions recorded in `experiments/results/`.
+
+## Changes after the snapshot
+
+None of these touches training, evaluation or any recorded result.
+
+- `release/hand_release/inference.py`: `from_pretrained(..., revision=...)` selects a Hugging Face
+  branch (ported from Faster-HAND; the seed branches above). Decoding is unchanged.
+- `tools/decoding_animation.py`: the static figure names the device the decode ran on instead of
+  always printing "CPU".
+- Added `demo/` (command-line reader and three READ 2016 example pages), `tools/compare_decoding.py`,
+  `tools/make_readme_figures.py`, the README figures in `docs/assets/`, `CITATION.cff`, and the
+  Zenodo upload script and metadata (`release/tools/zenodo_upload.py`, `release/zenodo/`).
+- Removed `release/MANIFEST.md` and its generator, which described the Faster-HAND tree rather
+  than this one.
