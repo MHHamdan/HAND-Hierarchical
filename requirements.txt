@@ -22,6 +22,8 @@ tqdm>=4.66
 PyYAML>=6.0
 matplotlib>=3.8
 tensorboard>=2.15   # optional: training curves
+huggingface_hub>=0.23  # downloads the released weights (from_pretrained, demo)
+safetensors>=0.4       # released weight format
 
 # Optional, only for the post-OCR correction experiments
 transformers>=4.40

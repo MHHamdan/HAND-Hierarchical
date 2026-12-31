@@ -314,7 +314,7 @@ def render_panels(img, data, fractions, out_base, fs=5.6, width_in=7.28, gt_orde
                 "%d tokens, %d text lines" % (n, len(lines)),
                 "mean top-1 conf. %.3f" % float(np.mean(data["confidence"])),
                 "greedy, K/V cache, fp32,",
-                "  CPU: %.1f s" % float(data["latency_s"]),
+                "  %s: %.1f s" % (str(data.get("device", "cpu")).upper(), float(data["latency_s"])),
                 "blue: attention mass so far",
                 "red: current token's attention",
                 "arrows: per-line centroids,",
@@ -492,13 +492,15 @@ def main():
                     else z[k]) for k in z.files}
         data["raw"] = str(data["raw"])
         data["confidence"] = list(z["confidence"])
+        data["device"] = str(z["device"]) if "device" in z.files else "cpu"
     else:
         r = HANDRecognizer.from_pretrained(export_dir, device=a.device, kv_cache=True)
         data = decode_with_attention(r, image, a.max_tokens)
+        data["device"] = a.device
         np.savez_compressed(steps_path, raw=data["raw"], ids=np.array(data["ids"]),
                             confidence=np.array(data["confidence"]), attention=data["attention"],
                             feature_grid=np.array(data["feature_grid"]), image_hw=np.array(data["image_hw"]),
-                            latency_s=data["latency_s"], truncated=data["truncated"])
+                            latency_s=data["latency_s"], truncated=data["truncated"], device=data["device"])
         json.dump({"image": os.path.relpath(image, REPO), "export_dir": os.path.relpath(export_dir, REPO),
                    "raw": data["raw"], "text": strip_layout(data["raw"]), "n_tokens": len(data["raw"]),
                    "latency_s": data["latency_s"], "truncated": data["truncated"],

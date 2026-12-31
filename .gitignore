@@ -164,3 +164,6 @@ id_rsa*
 /experiments/logs/*.log
 /experiments/checkpoints/
 /experiments/predictions/
+
+# Demo outputs
+/demo/output/
