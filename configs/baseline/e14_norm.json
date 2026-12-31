@@ -1,0 +1,3 @@
+{"source": "HAND_resubmit/outputs/e14_budget_1p26M_s0/results/params.txt (dataset_params.config.mean/std), READ_2016_page_sem_dan train split",
+ "mean": [202.70203512453844, 190.85819291654516, 136.08993740340918],
+ "std": [71.95683449787683, 72.00679752035164, 57.33656372156373]}

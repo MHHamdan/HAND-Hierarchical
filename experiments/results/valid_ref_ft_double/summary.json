@@ -1,0 +1,219 @@
+{
+ "run": "outputs/ref_ft_double",
+ "ckpt": {
+  "path": "outputs/ref_ft_double/checkpoints/best_220.pt",
+  "epoch": 220,
+  "step": 37349,
+  "best": 0.0412
+ },
+ "ckpt_sha256": "8de29302713cffc559c3804308889efea2a8a9739df00bb1fe345a31c121f3d9",
+ "split": "valid",
+ "amp": true,
+ "n_params": {
+  "encoder": 1706240,
+  "decoder": 5327460,
+  "total": 7033700
+ },
+ "arch": "flat",
+ "args": {
+  "dataset": "READ_2016",
+  "level": "double_page",
+  "variant": "_sem_dan",
+  "encoder": "fcn",
+  "output": "ft_double_page_from_e14_s0",
+  "init_from": "outputs/e14_budget_1p26M_s0/checkpoints/best_3580.pt",
+  "batch_size": 1,
+  "lr": 0.0001,
+  "share_memory_kv": false,
+  "label_smoothing": 0.0,
+  "grad_clip": 1.0,
+  "dropout": 0.5,
+  "dec_layers": 8,
+  "additional_tokens": 1,
+  "max_hours": 4.0,
+  "max_epochs": 10000,
+  "eval_interval": 10,
+  "workers": 4,
+  "curr_step": 100,
+  "syn_init_proba": 0.5,
+  "syn_end_proba": 0.2,
+  "no_octave": false,
+  "no_gate": false,
+  "no_se": false,
+  "no_residual": false,
+  "octave_impl": "legacy",
+  "enc_blocks": 5,
+  "octave_alpha": 0.5,
+  "elastic_depths": null,
+  "scheduled_sampling": 0.0,
+  "tf_min_error": 0.2,
+  "tf_max_error": 0.2,
+  "tf_ramp_steps": 50000.0,
+  "start_valid_from_steps": 0,
+  "no_hand_encoding": true,
+  "layout_token_identity": false,
+  "no_synthetic": false,
+  "no_augment": false,
+  "resume": false,
+  "seed": 0,
+  "smoke": false,
+  "experiment": "multipage_adaptation",
+  "eval_test": false,
+  "notes": "Multi-page adaptation: continue the 1,258,600-sample page model (e14 best_3580) on READ_2016_double_page_sem_dan for 4 h at batch 1. Synthetic curriculum compressed to the budget (lines 10->60 over 5k samples, ratio 0.5->0.2 over the next 20k samples); the page recipe's 0.9/200k/curr-step 10000 would keep 90% synthetic 10-15-line pages for the whole run.",
+  "cudnn_api": "v7",
+  "shape_bucket": [
+   0,
+   0
+  ],
+  "syn_min_lines": 10,
+  "syn_max_lines": 60,
+  "syn_proba_steps": 20000,
+  "fonts_dir": "fonts_dan_read"
+ },
+ "protocol": "greedy, batch 1, cached K/V, budget 3000/6000/9000, line cap 1000, per-line 150",
+ "started_utc": "2026-10-03T07:25:06Z",
+ "gpu_start": [
+  "0, 100 %, 61523 MiB",
+  "1, 100 %, 69845 MiB"
+ ],
+ "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "levels": {
+  "page": {
+   "n": 50,
+   "cer": 2.9053,
+   "wer": 2.8677,
+   "loer": 10.851,
+   "map_cer": 0.8016,
+   "edit_chars": 62780,
+   "nb_chars": 21609,
+   "edit_words": 11270,
+   "nb_words": 3930,
+   "page_count_acc": 0.0,
+   "under_gen": 0,
+   "over_gen": 50,
+   "pred_pages_hist": {
+    "4": 2,
+    "5": 4,
+    "6": 8,
+    "7": 5,
+    "8": 9,
+    "9": 5,
+    "10": 4,
+    "11": 3,
+    "12": 1,
+    "14": 1,
+    "15": 1,
+    "19": 2,
+    "20": 1,
+    "25": 1,
+    "38": 1,
+    "39": 1,
+    "41": 1
+   },
+   "stop_reasons": {
+    "end_token": 25,
+    "per_line_cap": 20,
+    "token_budget": 5
+   },
+   "len_ratio_mean": 4.089445021987705,
+   "tokens_mean": 1804.14,
+   "latency_s_mean": 42.65991350972094,
+   "latency_s_median": 38.85251453053206,
+   "peak_mem_MiB_max": 1226.3837890625,
+   "loer_timeouts": 9,
+   "errors": 0
+  },
+  "double_page": {
+   "n": 24,
+   "cer": 0.0409,
+   "wer": 0.1566,
+   "loer": 0.1357,
+   "map_cer": 0.8571,
+   "edit_chars": 845,
+   "nb_chars": 20641,
+   "edit_words": 584,
+   "nb_words": 3729,
+   "page_count_acc": 1.0,
+   "under_gen": 0,
+   "over_gen": 0,
+   "pred_pages_hist": {
+    "2": 24
+   },
+   "stop_reasons": {
+    "end_token": 24
+   },
+   "len_ratio_mean": 0.9936147359961464,
+   "tokens_mean": 880.0416666666666,
+   "latency_s_mean": 25.085721926996484,
+   "latency_s_median": 27.789544680388644,
+   "peak_mem_MiB_max": 1874.3662109375,
+   "loer_timeouts": 0,
+   "errors": 0
+  },
+  "triple_page": {
+   "n": 16,
+   "cer": 0.3471,
+   "wer": 0.4469,
+   "loer": 0.3903,
+   "map_cer": 0.5242,
+   "edit_chars": 7182,
+   "nb_chars": 20692,
+   "edit_words": 1669,
+   "nb_words": 3735,
+   "page_count_acc": 0.125,
+   "under_gen": 13,
+   "over_gen": 1,
+   "pred_pages_hist": {
+    "2": 13,
+    "3": 2,
+    "4": 1
+   },
+   "stop_reasons": {
+    "end_token": 16
+   },
+   "len_ratio_mean": 0.7284121798336753,
+   "tokens_mean": 975.375,
+   "latency_s_mean": 25.543306836509146,
+   "latency_s_median": 26.12878175545484,
+   "peak_mem_MiB_max": 2559.86669921875,
+   "loer_timeouts": 0,
+   "errors": 0
+  }
+ },
+ "page_count_confusion": {
+  "1": {
+   "10": 4,
+   "6": 8,
+   "7": 5,
+   "9": 5,
+   "8": 9,
+   "20": 1,
+   "11": 3,
+   "4": 2,
+   "15": 1,
+   "25": 1,
+   "12": 1,
+   "19": 2,
+   "39": 1,
+   "5": 4,
+   "14": 1,
+   "41": 1,
+   "38": 1
+  },
+  "2": {
+   "2": 24
+  },
+  "3": {
+   "4": 1,
+   "2": 13,
+   "3": 2
+  }
+ },
+ "page_count_acc_all": 0.28888888888888886,
+ "cer_all": 1.1249563089828731,
+ "gpu_end": [
+  "0, 100 %, 59000 MiB",
+  "1, 100 %, 75935 MiB"
+ ],
+ "finished_utc": "2026-10-03T08:40:53Z"
+}

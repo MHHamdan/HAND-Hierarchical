@@ -1,0 +1,181 @@
+{
+ "run": "outputs/ref_e14_page",
+ "ckpt": {
+  "path": "outputs/ref_e14_page/checkpoints/best_3580.pt",
+  "epoch": 3580,
+  "step": 1253350,
+  "best": 0.0409
+ },
+ "ckpt_sha256": "d94af1419554a057ae671733af2fe4cf3f63d1f8b3652f9de17277b432632f5f",
+ "split": "test",
+ "amp": true,
+ "n_params": {
+  "encoder": 1706240,
+  "decoder": 5327460,
+  "total": 7033700
+ },
+ "arch": "flat",
+ "args": {
+  "dataset": "READ_2016",
+  "level": "page",
+  "variant": "_sem_dan",
+  "encoder": "fcn",
+  "output": "e14_budget_1p26M_s0",
+  "init_from": "private/dan_weights/fcn_read_2016_line_syn.pt",
+  "batch_size": 1,
+  "lr": 0.0001,
+  "dropout": 0.5,
+  "dec_layers": 8,
+  "additional_tokens": 1,
+  "max_hours": 240.0,
+  "max_epochs": 3596,
+  "eval_interval": 5,
+  "workers": 4,
+  "curr_step": 10000,
+  "syn_init_proba": 0.9,
+  "syn_end_proba": 0.2,
+  "no_octave": false,
+  "no_gate": false,
+  "no_se": false,
+  "no_residual": false,
+  "octave_impl": "legacy",
+  "enc_blocks": 5,
+  "octave_alpha": 0.5,
+  "elastic_depths": null,
+  "scheduled_sampling": 0.0,
+  "tf_min_error": 0.2,
+  "tf_max_error": 0.2,
+  "tf_ramp_steps": 50000.0,
+  "start_valid_from_steps": null,
+  "no_hand_encoding": true,
+  "no_synthetic": false,
+  "no_augment": false,
+  "resume": true,
+  "seed": 0,
+  "smoke": false,
+  "experiment": "v2_e1.4_budget",
+  "notes": "E1.4 Phase B: resume A1-fixed-R1 (s1_A1fixedR1_s0, epoch 1428, step 500150) to DAN's 1,258,600 samples (3596 epochs). Only the budget changes. See docs/GPU_EXECUTION_STRATEGY.md section 10.",
+  "cudnn_api": "v7",
+  "shape_bucket": [
+   0,
+   0
+  ],
+  "syn_min_lines": 1,
+  "syn_max_lines": 30,
+  "syn_proba_steps": 200000,
+  "fonts_dir": "fonts_dan_read"
+ },
+ "intervention": {
+  "drop_level": null,
+  "force_pages": 0,
+  "completion_head": null
+ },
+ "protocol": "greedy, batch 1, cached K/V, budget 3000/6000/9000, line cap 1000, per-line 150",
+ "started_utc": "2026-12-30T02:31:19Z",
+ "gpu_start": [
+  "0, 21 %, 24963 MiB",
+  "1, 8 %, 21480 MiB"
+ ],
+ "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "levels": {
+  "page": {
+   "n": 50,
+   "cer": 0.0355,
+   "wer": 0.1328,
+   "loer": 0.0529,
+   "map_cer": 0.9264,
+   "edit_chars": 825,
+   "nb_chars": 23262,
+   "edit_words": 568,
+   "nb_words": 4276,
+   "page_count_acc": 1.0,
+   "under_gen": 0,
+   "over_gen": 0,
+   "pred_pages_hist": {
+    "1": 50
+   },
+   "stop_reasons": {
+    "end_token": 50
+   },
+   "len_ratio_mean": 0.994665407049432,
+   "tokens_mean": 476.3,
+   "latency_s_mean": 2.0743625369668006,
+   "latency_s_median": 2.0467715580016375,
+   "peak_mem_MiB_max": 1226.0185546875,
+   "loer_timeouts": 0,
+   "errors": 0
+  },
+  "double_page": {
+   "n": 24,
+   "cer": 0.5443,
+   "wer": 0.5875,
+   "loer": 0.4425,
+   "map_cer": 0.4906,
+   "edit_chars": 12245,
+   "nb_chars": 22495,
+   "edit_words": 2417,
+   "nb_words": 4114,
+   "page_count_acc": 0.0,
+   "under_gen": 24,
+   "over_gen": 0,
+   "pred_pages_hist": {
+    "1": 24
+   },
+   "stop_reasons": {
+    "end_token": 24
+   },
+   "len_ratio_mean": 0.4679871866836909,
+   "tokens_mean": 452.2083333333333,
+   "latency_s_mean": 2.0334906535378345,
+   "latency_s_median": 2.048265296034515,
+   "peak_mem_MiB_max": 1873.86376953125,
+   "loer_timeouts": 0,
+   "errors": 0
+  },
+  "triple_page": {
+   "n": 16,
+   "cer": 0.6871,
+   "wer": 0.7228,
+   "loer": 0.6019,
+   "map_cer": 0.3024,
+   "edit_chars": 15468,
+   "nb_chars": 22512,
+   "edit_words": 2975,
+   "nb_words": 4116,
+   "page_count_acc": 0.0,
+   "under_gen": 16,
+   "over_gen": 0,
+   "pred_pages_hist": {
+    "1": 16
+   },
+   "stop_reasons": {
+    "end_token": 16
+   },
+   "len_ratio_mean": 0.3211213641462455,
+   "tokens_mean": 466.0625,
+   "latency_s_mean": 2.303225285606459,
+   "latency_s_median": 2.392852798104286,
+   "peak_mem_MiB_max": 2559.1298828125,
+   "loer_timeouts": 0,
+   "errors": 0
+  }
+ },
+ "page_count_confusion": {
+  "1": {
+   "1": 50
+  },
+  "2": {
+   "1": 24
+  },
+  "3": {
+   "1": 16
+  }
+ },
+ "page_count_acc_all": 0.5555555555555556,
+ "cer_all": 0.4180228214855938,
+ "gpu_end": [
+  "0, 30 %, 26133 MiB",
+  "1, 33 %, 25902 MiB"
+ ],
+ "finished_utc": "2026-12-30T02:34:46Z"
+}

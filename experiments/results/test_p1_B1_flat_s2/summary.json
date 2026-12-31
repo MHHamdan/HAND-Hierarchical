@@ -1,0 +1,204 @@
+{
+ "run": "outputs/p1_B1_flat_s2",
+ "ckpt": {
+  "path": "outputs/p1_B1_flat_s2/checkpoints/best_55.pt",
+  "epoch": 55,
+  "step": 35560,
+  "best": 0.0453
+ },
+ "ckpt_sha256": "ec212c3e0f4ccb11a1d498b5e4f195cf96609697cd712c3cc605ce798b773633",
+ "split": "test",
+ "amp": true,
+ "n_params": {
+  "encoder": 1706240,
+  "decoder": 5327460,
+  "total": 7033700
+ },
+ "arch": "flat",
+ "args": {
+  "dataset": "READ_2016",
+  "level": "mixed_page",
+  "variant": "_sem_dan",
+  "encoder": "fcn",
+  "output": "p1_B1_flat_s2",
+  "init_from": "weights/e14_page_best_3580.pt",
+  "batch_size": 1,
+  "lr": 0.0001,
+  "share_memory_kv": false,
+  "label_smoothing": 0.0,
+  "grad_clip": 1.0,
+  "dropout": 0.5,
+  "dec_layers": 8,
+  "additional_tokens": 1,
+  "max_hours": 48.0,
+  "max_epochs": 60,
+  "eval_interval": 5,
+  "workers": 4,
+  "curr_step": 100,
+  "syn_init_proba": 0.5,
+  "syn_end_proba": 0.2,
+  "no_octave": false,
+  "no_gate": false,
+  "no_se": false,
+  "no_residual": false,
+  "octave_impl": "legacy",
+  "enc_blocks": 5,
+  "octave_alpha": 0.5,
+  "elastic_depths": null,
+  "scheduled_sampling": 0.0,
+  "tf_min_error": 0.2,
+  "tf_max_error": 0.2,
+  "tf_ramp_steps": 50000.0,
+  "start_valid_from_steps": 0,
+  "no_hand_encoding": true,
+  "layout_token_identity": false,
+  "no_synthetic": false,
+  "arch": "flat",
+  "hier_levels": [
+   "local",
+   "region",
+   "doc"
+  ],
+  "hier_fusion": "gate",
+  "hier_region_bias": 3.0,
+  "hier_doc_pool": 4,
+  "hier_separate_kv": false,
+  "mixed_page_choices": [
+   1,
+   2,
+   3
+  ],
+  "mixed_page_probs": null,
+  "norm_stats": "configs/baseline/e14_norm.json",
+  "max_line_pred": 300,
+  "no_augment": false,
+  "resume": false,
+  "seed": 2,
+  "smoke": false,
+  "experiment": "phase1-seeds",
+  "eval_test": false,
+  "notes": "B1 seed replicate",
+  "cudnn_api": "v7",
+  "shape_bucket": [
+   0,
+   0
+  ],
+  "syn_min_lines": 5,
+  "syn_max_lines": 30,
+  "syn_proba_steps": 20000,
+  "fonts_dir": "fonts_dan_read"
+ },
+ "intervention": {
+  "drop_level": null,
+  "force_pages": 0,
+  "completion_head": null
+ },
+ "protocol": "greedy, batch 1, cached K/V, budget 3000/6000/9000, line cap 1000, per-line 150",
+ "started_utc": "2026-12-30T02:25:12Z",
+ "gpu_start": [
+  "0, 28 %, 25231 MiB",
+  "1, 4 %, 21480 MiB"
+ ],
+ "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "levels": {
+  "page": {
+   "n": 50,
+   "cer": 0.0354,
+   "wer": 0.1335,
+   "loer": 0.0405,
+   "map_cer": 0.9416,
+   "edit_chars": 824,
+   "nb_chars": 23262,
+   "edit_words": 571,
+   "nb_words": 4276,
+   "page_count_acc": 1.0,
+   "under_gen": 0,
+   "over_gen": 0,
+   "pred_pages_hist": {
+    "1": 50
+   },
+   "stop_reasons": {
+    "end_token": 50
+   },
+   "len_ratio_mean": 0.9965380090861683,
+   "tokens_mean": 477.3,
+   "latency_s_mean": 2.248536820821464,
+   "latency_s_median": 2.22626247163862,
+   "peak_mem_MiB_max": 1226.0185546875,
+   "loer_timeouts": 0,
+   "errors": 0
+  },
+  "double_page": {
+   "n": 24,
+   "cer": 0.037,
+   "wer": 0.1347,
+   "loer": 0.0368,
+   "map_cer": 0.9394,
+   "edit_chars": 833,
+   "nb_chars": 22495,
+   "edit_words": 554,
+   "nb_words": 4114,
+   "page_count_acc": 1.0,
+   "under_gen": 0,
+   "over_gen": 0,
+   "pred_pages_hist": {
+    "2": 24
+   },
+   "stop_reasons": {
+    "end_token": 24
+   },
+   "len_ratio_mean": 0.9964921006950324,
+   "tokens_mean": 961.4166666666666,
+   "latency_s_mean": 4.492087387324621,
+   "latency_s_median": 4.5337474616244435,
+   "peak_mem_MiB_max": 1873.86376953125,
+   "loer_timeouts": 0,
+   "errors": 0
+  },
+  "triple_page": {
+   "n": 16,
+   "cer": 0.0362,
+   "wer": 0.1353,
+   "loer": 0.047,
+   "map_cer": 0.9247,
+   "edit_chars": 814,
+   "nb_chars": 22512,
+   "edit_words": 557,
+   "nb_words": 4116,
+   "page_count_acc": 1.0,
+   "under_gen": 0,
+   "over_gen": 0,
+   "pred_pages_hist": {
+    "3": 16
+   },
+   "stop_reasons": {
+    "end_token": 16
+   },
+   "len_ratio_mean": 0.9964284204840149,
+   "tokens_mean": 1442.3125,
+   "latency_s_mean": 6.846973869251087,
+   "latency_s_median": 6.798808643594384,
+   "peak_mem_MiB_max": 2559.1298828125,
+   "loer_timeouts": 0,
+   "errors": 0
+  }
+ },
+ "page_count_confusion": {
+  "1": {
+   "1": 50
+  },
+  "2": {
+   "2": 24
+  },
+  "3": {
+   "3": 16
+  }
+ },
+ "page_count_acc_all": 1.0,
+ "cer_all": 0.03619505192693609,
+ "gpu_end": [
+  "0, 27 %, 24963 MiB",
+  "1, 30 %, 25902 MiB"
+ ],
+ "finished_utc": "2026-12-30T02:31:16Z"
+}

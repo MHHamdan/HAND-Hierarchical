@@ -1,0 +1,176 @@
+{
+ "run": "outputs/ref_e14_page",
+ "ckpt": {
+  "path": "outputs/ref_e14_page/checkpoints/best_3580.pt",
+  "epoch": 3580,
+  "step": 1253350,
+  "best": 0.0409
+ },
+ "ckpt_sha256": "d94af1419554a057ae671733af2fe4cf3f63d1f8b3652f9de17277b432632f5f",
+ "split": "valid",
+ "amp": true,
+ "n_params": {
+  "encoder": 1706240,
+  "decoder": 5327460,
+  "total": 7033700
+ },
+ "arch": "flat",
+ "args": {
+  "dataset": "READ_2016",
+  "level": "page",
+  "variant": "_sem_dan",
+  "encoder": "fcn",
+  "output": "e14_budget_1p26M_s0",
+  "init_from": "private/dan_weights/fcn_read_2016_line_syn.pt",
+  "batch_size": 1,
+  "lr": 0.0001,
+  "dropout": 0.5,
+  "dec_layers": 8,
+  "additional_tokens": 1,
+  "max_hours": 240.0,
+  "max_epochs": 3596,
+  "eval_interval": 5,
+  "workers": 4,
+  "curr_step": 10000,
+  "syn_init_proba": 0.9,
+  "syn_end_proba": 0.2,
+  "no_octave": false,
+  "no_gate": false,
+  "no_se": false,
+  "no_residual": false,
+  "octave_impl": "legacy",
+  "enc_blocks": 5,
+  "octave_alpha": 0.5,
+  "elastic_depths": null,
+  "scheduled_sampling": 0.0,
+  "tf_min_error": 0.2,
+  "tf_max_error": 0.2,
+  "tf_ramp_steps": 50000.0,
+  "start_valid_from_steps": null,
+  "no_hand_encoding": true,
+  "no_synthetic": false,
+  "no_augment": false,
+  "resume": true,
+  "seed": 0,
+  "smoke": false,
+  "experiment": "v2_e1.4_budget",
+  "notes": "E1.4 Phase B: resume A1-fixed-R1 (s1_A1fixedR1_s0, epoch 1428, step 500150) to DAN's 1,258,600 samples (3596 epochs). Only the budget changes. See docs/GPU_EXECUTION_STRATEGY.md section 10.",
+  "cudnn_api": "v7",
+  "shape_bucket": [
+   0,
+   0
+  ],
+  "syn_min_lines": 1,
+  "syn_max_lines": 30,
+  "syn_proba_steps": 200000,
+  "fonts_dir": "fonts_dan_read"
+ },
+ "protocol": "greedy, batch 1, cached K/V, budget 3000/6000/9000, line cap 1000, per-line 150",
+ "started_utc": "2026-10-03T07:03:27Z",
+ "gpu_start": [
+  "0, 100 %, 19849 MiB",
+  "1, 100 %, 51033 MiB"
+ ],
+ "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "levels": {
+  "page": {
+   "n": 50,
+   "cer": 0.0395,
+   "wer": 0.1504,
+   "loer": 0.1134,
+   "map_cer": 0.8932,
+   "edit_chars": 853,
+   "nb_chars": 21609,
+   "edit_words": 591,
+   "nb_words": 3930,
+   "page_count_acc": 1.0,
+   "under_gen": 0,
+   "over_gen": 0,
+   "pred_pages_hist": {
+    "1": 50
+   },
+   "stop_reasons": {
+    "end_token": 50
+   },
+   "len_ratio_mean": 0.9942195272373888,
+   "tokens_mean": 443.24,
+   "latency_s_mean": 14.487840347411112,
+   "latency_s_median": 15.364556557964534,
+   "peak_mem_MiB_max": 1226.3837890625,
+   "loer_timeouts": 0,
+   "errors": 0
+  },
+  "double_page": {
+   "n": 24,
+   "cer": 0.5549,
+   "wer": 0.6012,
+   "loer": 0.5519,
+   "map_cer": 0.4246,
+   "edit_chars": 11453,
+   "nb_chars": 20641,
+   "edit_words": 2242,
+   "nb_words": 3729,
+   "page_count_acc": 0.0,
+   "under_gen": 24,
+   "over_gen": 0,
+   "pred_pages_hist": {
+    "1": 24
+   },
+   "stop_reasons": {
+    "end_token": 24
+   },
+   "len_ratio_mean": 0.46069739674292604,
+   "tokens_mean": 409.1666666666667,
+   "latency_s_mean": 12.509815570937159,
+   "latency_s_median": 12.56523050321266,
+   "peak_mem_MiB_max": 1874.3662109375,
+   "loer_timeouts": 0,
+   "errors": 0
+  },
+  "triple_page": {
+   "n": 16,
+   "cer": 0.6755,
+   "wer": 0.7186,
+   "loer": 0.6441,
+   "map_cer": 0.2703,
+   "edit_chars": 13977,
+   "nb_chars": 20692,
+   "edit_words": 2684,
+   "nb_words": 3735,
+   "page_count_acc": 0.0,
+   "under_gen": 16,
+   "over_gen": 0,
+   "pred_pages_hist": {
+    "1": 16
+   },
+   "stop_reasons": {
+    "end_token": 16
+   },
+   "len_ratio_mean": 0.3385595688257227,
+   "tokens_mean": 446.5625,
+   "latency_s_mean": 11.76578022717149,
+   "latency_s_median": 12.832069729454815,
+   "peak_mem_MiB_max": 2559.86669921875,
+   "loer_timeouts": 0,
+   "errors": 0
+  }
+ },
+ "page_count_confusion": {
+  "1": {
+   "1": 50
+  },
+  "2": {
+   "1": 24
+  },
+  "3": {
+   "1": 16
+  }
+ },
+ "page_count_acc_all": 0.5555555555555556,
+ "cer_all": 0.41757491023481935,
+ "gpu_end": [
+  "0, 100 %, 88675 MiB",
+  "1, 100 %, 75045 MiB"
+ ],
+ "finished_utc": "2026-10-03T07:25:01Z"
+}
